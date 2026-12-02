@@ -6,7 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/hero/HeroSection";
-import MobileStaticHome from "@/components/MobileStaticHome";
+import {
+  StaticBelowFoldView,
+  StaticHeroSpendCard,
+  useStaticSpendSimulator,
+} from "@/components/MobileStaticHome";
 import Footer from "@/components/Footer";
 import HomeLoader from "@/components/HomeLoader";
 import { captureFirstLandingAttribution } from "@/components/leads/LeadCaptureModal";
@@ -138,6 +142,7 @@ export default function HomePage() {
   const [isDesktop, setIsDesktop] = useState<boolean>(false);
   const [prefersReducedMotion, setPrefersReducedMotion] =
     useState<boolean>(false);
+  const staticSimulator = useStaticSpendSimulator(prefersReducedMotion);
   const [isTypewriterMounted, setIsTypewriterMounted] =
     useState<boolean>(false);
   const [isDashboardMounted, setIsDashboardMounted] = useState<boolean>(false);
@@ -402,32 +407,26 @@ export default function HomePage() {
       />
 
       <main className="min-h-screen">
-        {/* Static View (< 1024px or prefers-reduced-motion: reduce): Renders all 5 sections immediately without scroll-jacking or pinned GSAP transforms */}
-        {(!isDesktop || prefersReducedMotion) && (
-          <div
-            className={
-              prefersReducedMotion ? "min-h-screen" : "min-h-[340vh] lg:hidden"
-            }
-          >
-            <MobileStaticHome
-              forceVisible={prefersReducedMotion}
-              asMainHeading={prefersReducedMotion}
-            />
-          </div>
-        )}
-
-        {/* Animated Desktop View (>= 1024px, motion allowed): Always renders the structural desktop container & height-matched placeholders during SSR so initial paint and hydrated layout match 1:1 with zero CLS on #footer */}
-        {!prefersReducedMotion && (
-          <div className="hidden min-h-[1120vh] lg:block">
-          {/* Shared Section 1 + Section 2 Stage Wrapper:
-              Keeps the exact same TypewriterStage instance alive across both sections
-              so the typewriter and $20/$50/$100 buttons smoothly transition into Section 2. */}
+        <div
+          className={
+            prefersReducedMotion
+              ? "min-h-screen"
+              : "min-h-[340vh] lg:min-h-[1120vh]"
+          }
+        >
+          {/* Shared Section 1 + (Desktop) Section 2 Stage Wrapper:
+              Keeps the single server-rendered Hero <h1> visible on every device,
+              while preserving the continuous desktop Section 1 -> Section 2 camera handoff. */}
           <div
             ref={handoffWrapperRef}
-            className="relative min-h-[360vh] w-full overflow-x-clip"
+            className={
+              prefersReducedMotion
+                ? "relative w-full overflow-x-clip"
+                : "relative w-full overflow-x-clip lg:min-h-[360vh]"
+            }
           >
-            {/* Desktop Fixed Shared Typewriter Stage (spans Section 1 & Section 2 so the exact same typewriter stays in view and transitions on scroll) */}
-            {isDesktop && isTypewriterMounted && (
+            {/* Desktop Fixed Shared Typewriter Stage (spans Section 1 & Section 2 on desktop when motion is allowed) */}
+            {!prefersReducedMotion && isDesktop && isTypewriterMounted && (
               <div
                 ref={desktopFixedStageRef}
                 className="pointer-events-none hidden lg:fixed lg:inset-x-0 lg:top-0 lg:z-30 lg:flex lg:h-screen lg:w-full lg:items-center lg:overflow-hidden [@media(max-height:800px)]:lg:pt-11"
@@ -449,6 +448,7 @@ export default function HomePage() {
               </div>
             )}
 
+            {/* Single Unified Section 01 Hero — one SSR <h1> across mobile, desktop, and reduced motion */}
             <HeroSection
               onAuditClick={(sourceButton = "hero") =>
                 openCtaPageInNewTab("audit", sourceButton)
@@ -460,41 +460,61 @@ export default function HomePage() {
               externalEarned={earned}
               onSpend={handleSpend}
               isTransitionLocked={isTransitionLocked}
+              prefersReducedMotion={prefersReducedMotion}
+              staticHeroCard={
+                <StaticHeroSpendCard simulator={staticSimulator} />
+              }
             />
 
-            {isDesktop && isDashboardMounted ? (
-              <DashboardSection
-                spent={spent}
-                earned={earned}
-                hundredClickCount={hundredClickCount}
-                onSpend={handleSpend}
-                isTransitionLocked={isTransitionLocked}
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="relative h-[260vh] w-full"
-              />
+            {/* Static Below-the-Fold Sections (< 1024px or prefers-reduced-motion: reduce) */}
+            {(!isDesktop || prefersReducedMotion) && (
+              <div className={prefersReducedMotion ? "" : "lg:hidden"}>
+                <StaticBelowFoldView simulator={staticSimulator} />
+              </div>
+            )}
+
+            {/* Animated Desktop Section 2 Dashboard (>= 1024px, motion allowed) */}
+            {!prefersReducedMotion && (
+              <div className="hidden lg:block">
+                {isDesktop && isDashboardMounted ? (
+                  <DashboardSection
+                    spent={spent}
+                    earned={earned}
+                    hundredClickCount={hundredClickCount}
+                    onSpend={handleSpend}
+                    isTransitionLocked={isTransitionLocked}
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="relative h-[260vh] w-full"
+                  />
+                )}
+              </div>
             )}
           </div>
 
-          {isDesktop && isProcessMounted ? (
-            <ProcessSection
-              onAuditClick={(sourceButton = "close-section") =>
-                openCtaPageInNewTab("audit", sourceButton)
-              }
-              onStepSelect={(stepIndex) => {
-                snapToBeatRef.current?.(5 + stepIndex);
-              }}
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="relative z-40 h-[760vh] w-full"
-            />
+          {/* Animated Desktop Sections 3-5 Process (>= 1024px, motion allowed) */}
+          {!prefersReducedMotion && (
+            <div className="hidden lg:block">
+              {isDesktop && isProcessMounted ? (
+                <ProcessSection
+                  onAuditClick={(sourceButton = "close-section") =>
+                    openCtaPageInNewTab("audit", sourceButton)
+                  }
+                  onStepSelect={(stepIndex) => {
+                    snapToBeatRef.current?.(5 + stepIndex);
+                  }}
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="relative z-40 h-[760vh] w-full"
+                />
+              )}
+            </div>
           )}
-          </div>
-        )}
+        </div>
       </main>
 
       <Footer
