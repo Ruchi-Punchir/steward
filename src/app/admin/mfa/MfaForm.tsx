@@ -97,7 +97,7 @@ export default function MfaForm({
             required
             disabled={isPending}
             placeholder="000000"
-            className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#09090c] px-3.5 py-2.5 text-center font-mono-label text-lg tracking-[0.35em] text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none disabled:opacity-50"
+            className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#09090c] px-3.5 py-2.5 text-center font-mono-label text-lg tracking-[0.35em] text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] disabled:opacity-50"
           />
         </div>
 

@@ -176,7 +176,7 @@ function ImageNodeView({
                 value={alt}
                 onChange={(e) => updateAttributes({ alt: e.target.value })}
                 placeholder="Describe this image for screen readers & search engines..."
-                className="w-full rounded border border-white/[0.12] bg-[#101014] px-2.5 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                className="w-full rounded border border-white/[0.12] bg-[#101014] px-2.5 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
               <button
                 type="button"
@@ -222,7 +222,7 @@ function ImageNodeView({
               updateAttributes(nextAttrs);
             }}
             placeholder="Write a caption below this image (optional)..."
-            className={`w-full bg-transparent font-mono-label text-[11px] text-[#a09c94] placeholder-[#66635c]/70 focus:text-[#f4f0ea] focus:outline-none ${
+            className={`w-full bg-transparent font-mono-label text-[11px] text-[#a09c94] placeholder-[#66635c]/70 focus:text-[#f4f0ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
               align === "center"
                 ? "text-center"
                 : align === "right"
@@ -391,7 +391,7 @@ function CalloutNodeView({
           value={title}
           onChange={(e) => updateAttributes({ title: e.target.value })}
           placeholder={`${style.label} title (optional)...`}
-          className="w-full bg-transparent text-sm font-semibold text-[#f4f0ea] placeholder-[#66635c] focus:outline-none"
+          className="w-full bg-transparent text-sm font-semibold text-[#f4f0ea] placeholder-[#66635c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
         />
       </div>
 

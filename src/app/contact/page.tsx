@@ -9,14 +9,14 @@ import {
 export const metadata: Metadata = {
   title: "Contact & Free Audit | Hello Steward",
   description:
-    "Request a free product and revenue audit or start a conversation with Hello Steward.",
+    "Request a free 5-unit B2B SaaS funnel and product audit or talk directly with Hello Steward's senior product and conversion engineering partners.",
   alternates: {
     canonical: "https://www.hellosteward.agency/contact",
   },
   openGraph: {
     title: "Contact & Free Audit | Hello Steward",
     description:
-      "Request a free product and revenue audit or start a conversation with Hello Steward.",
+      "Request a free 5-unit B2B SaaS funnel and product audit or talk directly with Hello Steward's senior product and conversion engineering partners.",
     url: "https://www.hellosteward.agency/contact",
     siteName: "Hello Steward",
     type: "website",

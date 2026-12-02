@@ -626,7 +626,7 @@ export function DedicatedAuditPage({
                           value={productLink}
                           onChange={(e) => setProductLink(e.target.value)}
                           placeholder="https://yourproduct.com"
-                          className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus:outline-none sm:text-xl lg:mt-2 lg:pb-3 lg:text-2xl"
+                          className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-xl lg:mt-2 lg:pb-3 lg:text-2xl"
                         />
                         {fieldErrors.product_link && (
                           <p className="mt-1.5 text-xs text-red-400">
@@ -662,7 +662,7 @@ export function DedicatedAuditPage({
                               }
                             }}
                             placeholder="Alex Rivera"
-                            className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus:outline-none sm:text-lg lg:mt-2 lg:pb-3 lg:text-xl"
+                            className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-lg lg:mt-2 lg:pb-3 lg:text-xl"
                           />
                           {fieldErrors.name && (
                             <p className="mt-1.5 text-xs text-red-400">
@@ -696,7 +696,7 @@ export function DedicatedAuditPage({
                               }
                             }}
                             placeholder="alex@yourproduct.com"
-                            className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus:outline-none sm:text-lg lg:mt-2 lg:pb-3 lg:text-xl"
+                            className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-lg lg:mt-2 lg:pb-3 lg:text-xl"
                           />
                           {fieldErrors.email && (
                             <p className="mt-1.5 text-xs text-red-400">
@@ -737,7 +737,7 @@ export function DedicatedAuditPage({
                             }
                           }}
                           placeholder="Tell us what you’re building, how people find you today, and where signups or revenue feel stuck..."
-                          className="mt-1.5 w-full resize-y border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus:outline-none sm:text-base lg:mt-2 lg:pb-3 lg:text-lg"
+                          className="mt-1.5 w-full resize-y border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)]/45 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-base lg:mt-2 lg:pb-3 lg:text-lg"
                         />
                         {fieldErrors.message && (
                           <p className="mt-1.5 text-xs text-red-400">
@@ -1196,7 +1196,7 @@ export function DedicatedTalkPage({
                             }
                           }}
                           placeholder="Alex Rivera"
-                          className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/40 transition-colors focus:border-[#e89b3c] focus:outline-none sm:text-xl lg:mt-2 lg:pb-3.5 lg:text-3xl"
+                          className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/40 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-xl lg:mt-2 lg:pb-3.5 lg:text-3xl"
                         />
                         {fieldErrors.name && (
                           <p className="mt-1.5 text-xs text-red-400">
@@ -1230,7 +1230,7 @@ export function DedicatedTalkPage({
                             }
                           }}
                           placeholder="alex@yourproduct.com"
-                          className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/40 transition-colors focus:border-[#e89b3c] focus:outline-none sm:text-xl lg:mt-2 lg:pb-3.5 lg:text-3xl"
+                          className="mt-1.5 w-full border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-base font-medium tracking-tight text-[var(--text-primary)] placeholder-[var(--text-muted)]/40 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-xl lg:mt-2 lg:pb-3.5 lg:text-3xl"
                         />
                         {fieldErrors.email && (
                           <p className="mt-1.5 text-xs text-red-400">
@@ -1271,7 +1271,7 @@ export function DedicatedTalkPage({
                           }
                         }}
                         placeholder="Share your product link, what you’re aiming to achieve this quarter, or anything on your mind..."
-                        className="mt-1.5 w-full resize-y border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)]/40 transition-colors focus:border-[#e89b3c] focus:outline-none sm:text-base lg:mt-3 lg:pb-4 lg:text-xl"
+                        className="mt-1.5 w-full resize-y border-b-2 border-[var(--border-hairline)] bg-transparent pb-2 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)]/40 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-base lg:mt-3 lg:pb-4 lg:text-xl"
                       />
                       {fieldErrors.message && (
                         <p className="mt-1.5 text-xs text-red-400">

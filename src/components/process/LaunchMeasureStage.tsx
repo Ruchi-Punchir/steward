@@ -133,25 +133,31 @@ export default function LaunchMeasureStage({
     setTerminalLines(LAUNCH_TERMINAL_LOGS[tier]);
     setBillPercent((prev) => (prev >= 90 ? 64 : Math.min(96, prev + 18)));
 
-    animateWirePulse(tier);
-    animateCarriageHandle();
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (typewriterChassisRef.current) {
-      gsap.fromTo(
-        typewriterChassisRef.current,
-        { x: -2, y: 1 },
-        {
-          x: 2,
-          y: -1,
-          duration: 0.045,
-          repeat: 8,
-          yoyo: true,
-          ease: "none",
-          onComplete: () => {
-            gsap.set(typewriterChassisRef.current, { x: 0, y: 0 });
-          },
-        }
-      );
+    if (!prefersReducedMotion) {
+      animateWirePulse(tier);
+      animateCarriageHandle();
+
+      if (typewriterChassisRef.current) {
+        gsap.fromTo(
+          typewriterChassisRef.current,
+          { x: -2, y: 1 },
+          {
+            x: 2,
+            y: -1,
+            duration: 0.045,
+            repeat: 8,
+            yoyo: true,
+            ease: "none",
+            onComplete: () => {
+              gsap.set(typewriterChassisRef.current, { x: 0, y: 0 });
+            },
+          }
+        );
+      }
     }
 
     setTimeout(() => {
@@ -637,7 +643,8 @@ export default function LaunchMeasureStage({
             <button
               type="button"
               onClick={() => handleInjectSpend(20)}
-              className={`group relative flex h-[78px] w-[112px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] sm:h-[84px] sm:w-[132px] ${
+              aria-label="Inject $20/m into AI & Tool Subscriptions"
+              className={`group relative flex h-[78px] w-[112px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:h-[84px] sm:w-[132px] ${
                 activeTier === 20
                   ? "bg-[#10b981] text-[#08080a] shadow-[0_0_28px_rgba(16,185,129,0.55)]"
                   : isLight
@@ -676,7 +683,8 @@ export default function LaunchMeasureStage({
             <button
               type="button"
               onClick={() => handleInjectSpend(5000)}
-              className={`group relative flex h-[80px] w-[116px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] sm:h-[86px] sm:w-[136px] ${
+              aria-label="Inject $5000/m into Growth & Ads"
+              className={`group relative flex h-[80px] w-[116px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:h-[86px] sm:w-[136px] ${
                 activeTier === 5000
                   ? "bg-[#10b981] text-[#08080a] shadow-[0_0_32px_rgba(16,185,129,0.55)]"
                   : isLight
@@ -715,7 +723,8 @@ export default function LaunchMeasureStage({
             <button
               type="button"
               onClick={() => handleInjectSpend(10000)}
-              className={`group relative flex h-[82px] w-[124px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] sm:h-[88px] sm:w-[144px] ${
+              aria-label="Inject $10,000/m into Features & Dev"
+              className={`group relative flex h-[82px] w-[124px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:h-[88px] sm:w-[144px] ${
                 activeTier === 10000
                   ? "bg-[#10b981] text-[#08080a] shadow-[0_0_38px_rgba(16,185,129,0.65)]"
                   : isLight

@@ -102,11 +102,19 @@ const MOBILE_TERMINAL_SEQUENCES: Record<
   ],
 };
 
-export default function MobileStaticHome() {
+export interface MobileStaticHomeProps {
+  forceVisible?: boolean;
+  asMainHeading?: boolean;
+}
+
+export default function MobileStaticHome({
+  forceVisible = false,
+  asMainHeading = false,
+}: MobileStaticHomeProps = {}) {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
-  const [isBelowFoldReady, setIsBelowFoldReady] = useState<boolean>(false);
+  const [isBelowFoldReady, setIsBelowFoldReady] = useState<boolean>(forceVisible);
   const [spent, setSpent] = useState<number>(0);
   const [earned, setEarned] = useState<number>(0);
   const [activeTier, setActiveTier] = useState<SpendTier | null>(null);
@@ -126,6 +134,10 @@ export default function MobileStaticHome() {
   });
 
   useEffect(() => {
+    if (forceVisible) {
+      setIsBelowFoldReady(true);
+      return;
+    }
     if (window.innerWidth >= 1024) return;
     if (window.scrollY > 10 || window.location.hash) {
       setIsBelowFoldReady(true);
@@ -153,7 +165,7 @@ export default function MobileStaticHome() {
       window.removeEventListener("pointerdown", activate);
       window.removeEventListener("wheel", activate);
     };
-  }, []);
+  }, [forceVisible]);
 
   const handleTierClick = (tier: SpendTier) => {
     setIsBelowFoldReady(true);
@@ -204,15 +216,27 @@ export default function MobileStaticHome() {
             </span>
           </div>
 
-          <p
-            id="mobile-hero-heading"
-            className="text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl"
-          >
-            Increasing your revenue is the{" "}
-            <span className="font-serif-editorial mt-1 block text-[1.06em] font-normal italic tracking-[-0.01em] text-[#e89b3c]">
-              only metric we care about.
-            </span>
-          </p>
+          {asMainHeading ? (
+            <h1
+              id="mobile-hero-heading"
+              className="text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl"
+            >
+              Increasing your revenue is the{" "}
+              <span className="font-serif-editorial mt-1 block text-[1.06em] font-normal italic tracking-[-0.01em] text-[#e89b3c]">
+                only metric we care about.
+              </span>
+            </h1>
+          ) : (
+            <p
+              id="mobile-hero-heading"
+              className="text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl"
+            >
+              Increasing your revenue is the{" "}
+              <span className="font-serif-editorial mt-1 block text-[1.06em] font-normal italic tracking-[-0.01em] text-[#e89b3c]">
+                only metric we care about.
+              </span>
+            </p>
+          )}
 
           <p className="mt-4 text-[15px] font-normal leading-[1.65] text-[var(--text-secondary)] sm:text-base">
             We help startups uncover growth bottlenecks, identify untapped
@@ -276,7 +300,7 @@ export default function MobileStaticHome() {
                       key={item.tier}
                       type="button"
                       onClick={() => handleTierClick(item.tier)}
-                      className={`group flex cursor-pointer flex-col rounded-xl border px-2.5 py-2.5 text-left transition-all duration-150 active:scale-[0.97] ${
+                      className={`group flex cursor-pointer flex-col rounded-xl border px-2.5 py-2.5 text-left transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
                         isActive
                           ? "border-[#e89b3c] bg-[#e89b3c]/15 shadow-[0_0_16px_rgba(232,155,60,0.25)]"
                           : `${innerSurface} hover:border-[#e89b3c]/60`

@@ -309,7 +309,7 @@ export function LeadFormContent({
                 }
               }}
               placeholder={copy.fields.namePlaceholder}
-              className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
             />
             {fieldErrors.name && (
               <p className="mt-1 text-xs text-red-400">{fieldErrors.name}</p>
@@ -338,7 +338,7 @@ export function LeadFormContent({
                 }
               }}
               placeholder={copy.fields.emailPlaceholder}
-              className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
             />
             {fieldErrors.email && (
               <p className="mt-1 text-xs text-red-400">{fieldErrors.email}</p>
@@ -365,7 +365,7 @@ export function LeadFormContent({
                 value={productLink}
                 onChange={(e) => setProductLink(e.target.value)}
                 placeholder={LEAD_COPY.audit.fields.productLinkPlaceholder}
-                className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
               {fieldErrors.product_link && (
                 <p className="mt-1 text-xs text-red-400">
@@ -388,7 +388,7 @@ export function LeadFormContent({
                 disabled={isSubmitting}
                 value={stage}
                 onChange={(e) => setStage(e.target.value as LeadStage)}
-                className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-panel)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-panel)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               >
                 {LEAD_STAGE_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -431,7 +431,7 @@ export function LeadFormContent({
               }
             }}
             placeholder={copy.fields.messagePlaceholder}
-            className="mt-1 w-full resize-y rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus:outline-none"
+            className="mt-1 w-full resize-y rounded-lg border border-[var(--border-hairline)] bg-[var(--btn-secondary-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
           />
           {fieldErrors.message && (
             <p className="mt-1 text-xs text-red-400">{fieldErrors.message}</p>

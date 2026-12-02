@@ -48,7 +48,13 @@ export default function HomeLoader({
 
   // Keep Section 1's underlying typewriter hidden while the loader typewriter is on stage
   useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (
+      typeof window !== "undefined" &&
+      (window.innerWidth < 1024 || prefersReducedMotion)
+    ) {
       setIsUnmounted(true);
       onComplete?.();
       return;
@@ -99,7 +105,13 @@ export default function HomeLoader({
 
   // 1) Animate bottom progress bar from 0% -> 100% via direct DOM refs (zero React re-renders), then reveal "Scroll to begin"
   useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+    if (
+      typeof window !== "undefined" &&
+      (window.innerWidth < 1024 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
     const startTime = performance.now();
     const totalDuration = 2100; // 2.1s smooth progress fill
     let rafId: number;
@@ -251,7 +263,13 @@ export default function HomeLoader({
   // 3) Intercept scroll-down while loader is active; once 100% is reached, scrolling down triggers the handoff
   useEffect(() => {
     if (isUnmounted) return;
-    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+    if (
+      typeof window !== "undefined" &&
+      (window.innerWidth < 1024 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
 
     window.scrollTo(0, 0);
 
@@ -735,7 +753,7 @@ export default function HomeLoader({
             type="button"
             onClick={triggerDismiss}
             aria-label="Scroll down to enter site"
-            className="group relative flex animate-[fadeIn_500ms_ease-out] cursor-pointer flex-col items-center gap-2.5 focus:outline-none"
+            className="group relative flex animate-[fadeIn_500ms_ease-out] cursor-pointer flex-col items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-amber)]"
           >
             <span className="font-mono-label text-[9px] uppercase tracking-[0.28em] text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[#e89b3c]">
               Scroll to begin

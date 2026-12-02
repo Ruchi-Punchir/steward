@@ -26,6 +26,7 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
   const config: AdLandingPageConfig = AD_LANDING_PAGES[slug];
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
+  const faqSectionNumber = config.comparisonTableSection ? "06" : "05";
 
   const canonicalUrl = `https://www.hellosteward.agency/${config.slug}`;
   const jsonLd = {
@@ -123,7 +124,13 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
     if (e) e.preventDefault();
     const el = document.getElementById("lead-form");
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
     }
   };
 
@@ -864,7 +871,7 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
           <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-8 lg:px-14">
             <div className="max-w-2xl">
               <span className="font-mono-label text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#e89b3c]">
-                06 / FREQUENTLY ASKED QUESTIONS
+                {faqSectionNumber} / FREQUENTLY ASKED QUESTIONS
               </span>
               <h2
                 id="faq-section-heading"
@@ -888,7 +895,7 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
                       : "border-white/[0.08] bg-[#101015]"
                   }`}
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold tracking-[-0.015em] text-[var(--text-primary)] sm:text-lg [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-left text-base font-semibold tracking-[-0.015em] text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:text-lg [&::-webkit-details-marker]:hidden">
                     <span>{faq.question}</span>
                     <span
                       aria-hidden="true"
@@ -1047,7 +1054,7 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
                               }
                             }}
                             placeholder="founder@yourcompany.com"
-                            className={`mt-1.5 w-full rounded-xl border px-3.5 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/60 transition-colors focus:border-[#e89b3c] focus:outline-none ${
+                            className={`mt-1.5 w-full rounded-xl border px-3.5 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/60 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
                               isLight
                                 ? "border-black/15 bg-white"
                                 : "border-white/12 bg-[#0a0a0e]"
@@ -1085,7 +1092,7 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
                               }
                             }}
                             placeholder={config.formSection.urlField.placeholder}
-                            className={`mt-1.5 w-full rounded-xl border px-3.5 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/60 transition-colors focus:border-[#e89b3c] focus:outline-none ${
+                            className={`mt-1.5 w-full rounded-xl border px-3.5 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/60 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
                               isLight
                                 ? "border-black/15 bg-white"
                                 : "border-white/12 bg-[#0a0a0e]"
@@ -1120,7 +1127,7 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
                                   [sf.name]: e.target.value,
                                 }))
                               }
-                              className={`mt-1.5 w-full rounded-xl border px-3.5 py-3 text-sm text-[var(--text-primary)] transition-colors focus:border-[#e89b3c] focus:outline-none ${
+                              className={`mt-1.5 w-full rounded-xl border px-3.5 py-3 text-sm text-[var(--text-primary)] transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
                                 isLight
                                   ? "border-black/15 bg-white"
                                   : "border-white/12 bg-[#0a0a0e]"
@@ -1172,7 +1179,7 @@ export default function AdLandingPage({ slug }: AdLandingPageProps) {
                             placeholder={
                               config.formSection.textareaField.placeholder
                             }
-                            className={`mt-1.5 w-full resize-y rounded-xl border px-3.5 py-3 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)]/60 transition-colors focus:border-[#e89b3c] focus:outline-none ${
+                            className={`mt-1.5 w-full resize-y rounded-xl border px-3.5 py-3 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)]/60 transition-colors focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
                               isLight
                                 ? "border-black/15 bg-white"
                                 : "border-white/12 bg-[#0a0a0e]"

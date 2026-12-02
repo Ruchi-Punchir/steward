@@ -163,6 +163,13 @@ export default function ExplodedTypewriter3D({
             .repair-scan-tier4 {
               animation: repairScanSweepTier4 2.8s ease-in-out 0.4s infinite;
             }
+            @media (prefers-reduced-motion: reduce) {
+              .repair-laser-anim,
+              .repair-scan-tier2,
+              .repair-scan-tier4 {
+                animation: none !important;
+              }
+            }
           `}</style>
 
           {/* Emerald Repair Glow Filter for Fix Mode (Units 02 & 04) */}
@@ -2060,6 +2067,13 @@ export default function ExplodedTypewriter3D({
             transform={`translate(${tier1X.toFixed(1)}, ${tier1Y.toFixed(1)})`}
             onClick={() => onSelectUnit?.(0)}
             onMouseEnter={() => onSelectUnit?.(0)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelectUnit?.(0);
+              }
+            }}
+            tabIndex={nonProblemOpacity < 0.1 ? -1 : 0}
             className="cursor-pointer group"
             style={{
               cursor: "pointer",
@@ -2132,6 +2146,13 @@ export default function ExplodedTypewriter3D({
             transform={`translate(${tier2X.toFixed(1)}, ${tier2Y.toFixed(1)})`}
             onClick={() => onSelectUnit?.(1)}
             onMouseEnter={() => onSelectUnit?.(1)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelectUnit?.(1);
+              }
+            }}
+            tabIndex={0}
             className="cursor-pointer group"
             style={{ cursor: "pointer" }}
             role="button"
@@ -2249,6 +2270,13 @@ export default function ExplodedTypewriter3D({
             transform={`translate(${tier3X.toFixed(1)}, ${tier3Y.toFixed(1)})`}
             onClick={() => onSelectUnit?.(2)}
             onMouseEnter={() => onSelectUnit?.(2)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelectUnit?.(2);
+              }
+            }}
+            tabIndex={nonProblemOpacity < 0.1 ? -1 : 0}
             className="cursor-pointer group"
             style={{
               cursor: "pointer",
@@ -2321,6 +2349,13 @@ export default function ExplodedTypewriter3D({
             transform={`translate(${tier4X.toFixed(1)}, ${tier4Y.toFixed(1)})`}
             onClick={() => onSelectUnit?.(3)}
             onMouseEnter={() => onSelectUnit?.(3)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelectUnit?.(3);
+              }
+            }}
+            tabIndex={0}
             className="cursor-pointer group"
             style={{ cursor: "pointer" }}
             role="button"
@@ -2438,6 +2473,13 @@ export default function ExplodedTypewriter3D({
             transform={`translate(${tier5X.toFixed(1)}, ${tier5Y.toFixed(1)})`}
             onClick={() => onSelectUnit?.(4)}
             onMouseEnter={() => onSelectUnit?.(4)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelectUnit?.(4);
+              }
+            }}
+            tabIndex={nonProblemOpacity < 0.1 ? -1 : 0}
             className="cursor-pointer group"
             style={{
               cursor: "pointer",

@@ -279,7 +279,7 @@ export default async function AdminCampaignsPage({
             type="search"
             defaultValue={params.q ?? ""}
             placeholder="e.g. gclid, fix broken mvp, founder@..."
-            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
           />
         </div>
 
@@ -294,7 +294,7 @@ export default async function AdminCampaignsPage({
             id="ad-lead-type"
             name="lead_type"
             defaultValue={leadTypeFilter}
-            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
           >
             <option value="all">All 3 Ad Landing Pages</option>
             <option value="mvp-rescue">/mvp-rescue</option>
@@ -315,7 +315,7 @@ export default async function AdminCampaignsPage({
               id="ad-gclid"
               name="gclid"
               defaultValue={gclidFilter}
-              className="w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
             >
               <option value="all">All Ad Submissions</option>
               <option value="with_gclid">Has GCLID Only</option>

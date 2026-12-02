@@ -438,7 +438,7 @@ export default function PostEditorForm({
       attributes: {
         // Headings inherit text-[#f4f0ea] from the root container so light mode adaptation works automatically!
         class:
-          "min-h-[520px] px-6 py-5 text-[16.5px] leading-[1.8] text-[#f4f0ea] focus:outline-none [&_h1]:mt-10 [&_h1]:mb-4 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:tracking-tight [&_h2]:mt-9 [&_h2]:mb-3.5 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-7 [&_h3]:mb-2.5 [&_h3]:text-xl [&_h3]:font-semibold [&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:text-lg [&_h4]:font-semibold [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-6 [&_blockquote]:my-6 [&_blockquote]:rounded-r-xl [&_blockquote]:border-l-2 [&_blockquote]:border-[#e89b3c] [&_blockquote]:bg-white/[0.03] [&_blockquote]:py-3 [&_blockquote]:pr-4 [&_blockquote]:pl-5 [&_blockquote]:italic [&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-white/[0.1] [&_pre]:bg-[#070709] [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-xs [&_code]:rounded [&_code]:border [&_code]:border-white/[0.1] [&_code]:bg-white/[0.05] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.88em] [&_code]:text-[#e89b3c] [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_hr]:my-9 [&_hr]:border-white/[0.12]",
+          "min-h-[520px] px-6 py-5 text-[16.5px] leading-[1.8] text-[#f4f0ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] [&_h1]:mt-10 [&_h1]:mb-4 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:tracking-tight [&_h2]:mt-9 [&_h2]:mb-3.5 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-7 [&_h3]:mb-2.5 [&_h3]:text-xl [&_h3]:font-semibold [&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:text-lg [&_h4]:font-semibold [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-6 [&_blockquote]:my-6 [&_blockquote]:rounded-r-xl [&_blockquote]:border-l-2 [&_blockquote]:border-[#e89b3c] [&_blockquote]:bg-white/[0.03] [&_blockquote]:py-3 [&_blockquote]:pr-4 [&_blockquote]:pl-5 [&_blockquote]:italic [&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-white/[0.1] [&_pre]:bg-[#070709] [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-xs [&_code]:rounded [&_code]:border [&_code]:border-white/[0.1] [&_code]:bg-white/[0.05] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.88em] [&_code]:text-[#e89b3c] [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_hr]:my-9 [&_hr]:border-white/[0.12]",
       },
       handlePaste: (_view, event) => {
         const items = Array.from(event.clipboardData?.items ?? []);
@@ -1328,7 +1328,7 @@ export default function PostEditorForm({
                 value={title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="e.g. Why Your Onboarding Leaks 60% of Trial Signups"
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-4 py-3 text-lg font-semibold text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-4 py-3 text-lg font-semibold text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
             </div>
 
@@ -1374,7 +1374,7 @@ export default function PostEditorForm({
                     setIsDirty(true);
                   }}
                   placeholder="why-your-onboarding-leaks"
-                  className="w-full bg-transparent font-mono text-xs text-[#f4f0ea] placeholder-[#66635c] focus:outline-none disabled:cursor-not-allowed disabled:text-[#66635c]"
+                  className="w-full bg-transparent font-mono text-xs text-[#f4f0ea] placeholder-[#66635c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] disabled:cursor-not-allowed disabled:text-[#66635c]"
                 />
               </div>
 
@@ -1413,7 +1413,7 @@ export default function PostEditorForm({
                   setIsDirty(true);
                 }}
                 placeholder="One crisp sentence summarizing the takeaway for founders."
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3.5 py-2.5 text-sm text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3.5 py-2.5 text-sm text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
             </div>
           </div>
@@ -1924,7 +1924,7 @@ export default function PostEditorForm({
                       value={linkTextInput}
                       onChange={(e) => setLinkTextInput(e.target.value)}
                       placeholder="e.g. hellosteward.agency/speed-audit"
-                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
                     />
                   </div>
 
@@ -1938,7 +1938,7 @@ export default function PostEditorForm({
                       value={linkUrlInput}
                       onChange={(e) => setLinkUrlInput(e.target.value)}
                       placeholder="https://hellosteward.agency/speed-audit or /speed-audit"
-                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
                     />
                   </div>
                 </div>
@@ -2079,7 +2079,7 @@ export default function PostEditorForm({
                           setInlineImageDirectUrl(e.target.value)
                         }
                         placeholder="https://..."
-                        className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                        className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
                       />
                     </div>
                   )}
@@ -2093,7 +2093,7 @@ export default function PostEditorForm({
                       value={inlineImageAlt}
                       onChange={(e) => setInlineImageAlt(e.target.value)}
                       placeholder="Describe the chart or screenshot..."
-                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
                     />
                   </div>
                 </div>
@@ -2108,7 +2108,7 @@ export default function PostEditorForm({
                       value={inlineImageCaption}
                       onChange={(e) => setInlineImageCaption(e.target.value)}
                       placeholder="e.g. Mobile Lighthouse lab test via PageSpeed Insights..."
-                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
                     />
                   </div>
 
@@ -2121,7 +2121,7 @@ export default function PostEditorForm({
                       onChange={(e) =>
                         setInlineImageWidth(e.target.value as ImageWidthOption)
                       }
-                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
                     >
                       <option value="small">Small (340px)</option>
                       <option value="medium">Medium (500px)</option>
@@ -2139,7 +2139,7 @@ export default function PostEditorForm({
                       onChange={(e) =>
                         setInlineImageAlign(e.target.value as ImageAlignOption)
                       }
-                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+                      className="mt-1 w-full rounded border border-white/[0.12] bg-[#101014] px-3 py-1.5 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
                     >
                       <option value="left">Left Aligned</option>
                       <option value="center">Centered</option>
@@ -2414,7 +2414,7 @@ export default function PostEditorForm({
                   setPublishAtLocal(e.target.value);
                   setIsDirty(true);
                 }}
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
             </div>
 
@@ -2490,7 +2490,7 @@ export default function PostEditorForm({
                   setCategory(e.target.value as PostCategory);
                   setIsDirty(true);
                 }}
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               >
                 {POST_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -2514,7 +2514,7 @@ export default function PostEditorForm({
                   setAuthor(e.target.value as PostAuthor);
                   setIsDirty(true);
                 }}
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               >
                 {POST_AUTHORS.map((authName) => (
                   <option key={authName} value={authName}>
@@ -2568,7 +2568,7 @@ export default function PostEditorForm({
                   setIsDirty(true);
                 }}
                 placeholder="Describe the cover image..."
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
             </div>
 
@@ -2620,7 +2620,7 @@ export default function PostEditorForm({
                   setIsDirty(true);
                 }}
                 placeholder={title || "Custom <title> tag..."}
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
             </div>
 
@@ -2641,7 +2641,7 @@ export default function PostEditorForm({
                   setIsDirty(true);
                 }}
                 placeholder={summary || "Custom meta description..."}
-                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
               />
             </div>
           </div>

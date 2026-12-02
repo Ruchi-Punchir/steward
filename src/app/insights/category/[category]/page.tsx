@@ -38,6 +38,10 @@ export async function generateMetadata({
     alternates: {
       canonical: `/insights/category/${resolved.toLowerCase()}`,
     },
+    robots: {
+      index: false,
+      follow: true,
+    },
   };
 }
 

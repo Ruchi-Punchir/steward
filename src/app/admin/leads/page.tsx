@@ -232,7 +232,7 @@ export default async function AdminLeadsPage({
             type="search"
             defaultValue={params.q ?? ""}
             placeholder="Search by name or email..."
-            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] placeholder-[#66635c] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
           />
         </div>
 
@@ -247,7 +247,7 @@ export default async function AdminLeadsPage({
             id="filter-status"
             name="status"
             defaultValue={statusFilter}
-            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
           >
             <option value="all">All statuses</option>
             {(Object.keys(LEAD_STATUS_META) as LeadStatus[]).map((st) => (
@@ -269,7 +269,7 @@ export default async function AdminLeadsPage({
             id="filter-intent"
             name="intent"
             defaultValue={intentFilter}
-            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
           >
             <option value="all">All intents</option>
             <option value="audit">Audit</option>
@@ -289,7 +289,7 @@ export default async function AdminLeadsPage({
               id="filter-source"
               name="source"
               defaultValue={sourceFilter}
-              className="w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.1] bg-[#0a0a0d] px-3 py-2 text-xs text-[#f4f0ea] focus:border-[#e89b3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
             >
               <option value="all">All sources</option>
               {uniqueSources.map((src) => (

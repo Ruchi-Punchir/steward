@@ -197,7 +197,7 @@ export default function MobileBelowFoldSections({
                   key={item.tier}
                   type="button"
                   onClick={() => onTierClick(item.tier)}
-                  className={`flex cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-left transition-all duration-150 active:scale-[0.97] ${
+                  className={`flex cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-left transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
                     activeTier === item.tier
                       ? "border-[#e89b3c] bg-[#e89b3c]/15"
                       : innerSurface

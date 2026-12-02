@@ -64,7 +64,7 @@ const HOMEPAGE_JSON_LD = {
       image: "https://www.hellosteward.agency/logo-dark.png",
       email: "connect@hellosteward.agency",
       description:
-        "Product and growth partners for Seed to Series A B2B SaaS startups in the US and Europe. Outcome-backed conversion engineering, MVP rescue, and sub-1.5s speed audits.",
+        "We help Seed–Series A SaaS founders fix funnel leaks and ship product, design, and conversion engineering solutions—with 40% of our fee tied to outcomes.",
       areaServed: ["US", "GB", "EU"],
       priceRange: "$60/hr - $100/hr (40% at risk on outcome)",
       hasOfferCatalog: {
@@ -136,12 +136,27 @@ const HOMEPAGE_JSON_LD = {
 export default function HomePage() {
   const [isLoaderActive, setIsLoaderActive] = useState<boolean>(true);
   const [isDesktop, setIsDesktop] = useState<boolean>(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] =
+    useState<boolean>(false);
   const [isTypewriterMounted, setIsTypewriterMounted] =
     useState<boolean>(false);
   const [isDashboardMounted, setIsDashboardMounted] = useState<boolean>(false);
   const [isProcessMounted, setIsProcessMounted] = useState<boolean>(false);
   const snapToBeatRef = useRef<((beat: number) => void) | null>(null);
   const belowFoldTriggeredRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const rmq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncReducedMotion = () => {
+      setPrefersReducedMotion(rmq.matches);
+      if (rmq.matches) {
+        setIsLoaderActive(false);
+      }
+    };
+    syncReducedMotion();
+    rmq.addEventListener("change", syncReducedMotion);
+    return () => rmq.removeEventListener("change", syncReducedMotion);
+  }, []);
 
   const activateBelowFoldSections = useCallback(() => {
     if (belowFoldTriggeredRef.current) return;
@@ -332,7 +347,7 @@ export default function HomePage() {
       const clamped = Math.max(0, Math.min(stops.length - 1, Math.round(beat)));
       window.scrollTo({
         top: stops[clamped],
-        behavior: "smooth",
+        behavior: prefersReducedMotion ? "auto" : "smooth",
       });
     };
 
@@ -344,7 +359,7 @@ export default function HomePage() {
       window.removeEventListener("scroll", syncFixedStage);
       window.removeEventListener("resize", syncFixedStage);
     };
-  }, [syncFixedStage, isDesktop]);
+  }, [syncFixedStage, isDesktop, prefersReducedMotion]);
 
   const handleSpend = useCallback(
     (tier: 20 | 5000 | 10000, customEarnedDelta?: number) => {
@@ -387,15 +402,23 @@ export default function HomePage() {
       />
 
       <main className="min-h-screen">
-        {/* Static Mobile-Only View (< 1024px): Renders lightweight Section 01 Hero in SSR for 0 Mobile CLS, while below-the-fold sections load lazily on mobile */}
-        {!isDesktop && (
-          <div className="min-h-[340vh] lg:hidden">
-            <MobileStaticHome />
+        {/* Static View (< 1024px or prefers-reduced-motion: reduce): Renders all 5 sections immediately without scroll-jacking or pinned GSAP transforms */}
+        {(!isDesktop || prefersReducedMotion) && (
+          <div
+            className={
+              prefersReducedMotion ? "min-h-screen" : "min-h-[340vh] lg:hidden"
+            }
+          >
+            <MobileStaticHome
+              forceVisible={prefersReducedMotion}
+              asMainHeading={prefersReducedMotion}
+            />
           </div>
         )}
 
-        {/* Animated Desktop View (>= 1024px): Always renders the structural desktop container & height-matched placeholders during SSR so initial paint and hydrated layout match 1:1 with zero CLS on #footer */}
-        <div className="hidden min-h-[1120vh] lg:block">
+        {/* Animated Desktop View (>= 1024px, motion allowed): Always renders the structural desktop container & height-matched placeholders during SSR so initial paint and hydrated layout match 1:1 with zero CLS on #footer */}
+        {!prefersReducedMotion && (
+          <div className="hidden min-h-[1120vh] lg:block">
           {/* Shared Section 1 + Section 2 Stage Wrapper:
               Keeps the exact same TypewriterStage instance alive across both sections
               so the typewriter and $20/$50/$100 buttons smoothly transition into Section 2. */}
@@ -470,7 +493,8 @@ export default function HomePage() {
               className="relative z-40 h-[760vh] w-full"
             />
           )}
-        </div>
+          </div>
+        )}
       </main>
 
       <Footer

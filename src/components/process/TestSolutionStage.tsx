@@ -1410,7 +1410,7 @@ export default function TestSolutionStage({
               type="button"
               onClick={() => handleInjectSpend(20)}
               aria-label="Inject $20/m into AI & Tool Subscriptions"
-              className={`group relative flex h-[78px] w-[112px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] sm:h-[84px] sm:w-[132px] ${
+              className={`group relative flex h-[78px] w-[112px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:h-[84px] sm:w-[132px] ${
                 activeTier === 20
                   ? "bg-[#10b981] text-[#08080a] shadow-[0_0_28px_rgba(16,185,129,0.55)]"
                   : isLight
@@ -1474,7 +1474,7 @@ export default function TestSolutionStage({
               type="button"
               onClick={() => handleInjectSpend(5000)}
               aria-label="Inject $5000/m into Growth & Ads"
-              className={`group relative flex h-[80px] w-[116px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] sm:h-[86px] sm:w-[136px] ${
+              className={`group relative flex h-[80px] w-[116px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:h-[86px] sm:w-[136px] ${
                 activeTier === 5000
                   ? "bg-[#10b981] text-[#08080a] shadow-[0_0_32px_rgba(16,185,129,0.55)]"
                   : isLight
@@ -1538,7 +1538,7 @@ export default function TestSolutionStage({
               type="button"
               onClick={() => handleInjectSpend(10000)}
               aria-label="Inject $10,000/m into Features & Dev"
-              className={`group relative flex h-[82px] w-[124px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] sm:h-[88px] sm:w-[144px] ${
+              className={`group relative flex h-[82px] w-[124px] cursor-pointer flex-col justify-between rounded-xl p-2.5 text-left transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] sm:h-[88px] sm:w-[144px] ${
                 activeTier === 10000
                   ? "bg-[#10b981] text-[#08080a] shadow-[0_0_38px_rgba(16,185,129,0.65)]"
                   : isLight

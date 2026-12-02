@@ -15,7 +15,13 @@ export default function Footer({ onAuditClick }: FooterProps) {
   const isLight = theme === "light";
 
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   };
 
   return (
@@ -48,7 +54,7 @@ export default function Footer({ onAuditClick }: FooterProps) {
               </Link>
 
               <p className="mt-5 max-w-md text-lg font-medium leading-[1.45] tracking-[-0.02em] text-[var(--text-primary)] sm:text-xl">
-                Product and{" "}
+                Product &{" "}
                 <span className="font-serif-editorial text-[1.08em] font-normal italic text-[#e89b3c]">
                   Growth Partners
                 </span>
@@ -128,9 +134,17 @@ export default function Footer({ onAuditClick }: FooterProps) {
             {/* Connect */}
             <div className="flex flex-col space-y-3">
               <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e89b3c]">
-                Connect
+                Others
               </span>
               <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
+                <li>
+                  <Link
+                    href="/insights"
+                    className="transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    Insights
+                  </Link>
+                </li>
                 <li>
                   <a
                     href="mailto:connect@hellosteward.agency"

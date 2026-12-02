@@ -167,7 +167,8 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       headerLabel: "CODEBASE TRIAGE SNAPSHOT",
       liveBadge: "PRODUCTION AUDIT",
       title: "From Fragile Prototype to Production-Grade SaaS",
-      subtitle: "Typical 14-day rescue sprint outcome across core architecture:",
+      subtitle:
+        "Typical 14-day rescue sprint outcome across core architecture:",
       metrics: [
         {
           label: "Auth & Stripe Webhooks",
@@ -373,7 +374,7 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       },
     ],
     formSection: {
-      eyebrow: "05 / BOOK YOUR TRIAGE",
+      eyebrow: "06 / BOOK YOUR TRIAGE",
       headline: "Let’s inspect your codebase and",
       headlineAccent: "map the fastest fix.",
       subline:
@@ -641,7 +642,7 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       },
     ],
     formSection: {
-      eyebrow: "05 / GET YOUR FREE 5-MIN LOOM TEARDOWN",
+      eyebrow: "06 / GET YOUR FREE 5-MIN LOOM TEARDOWN",
       headline: "Let’s find what’s costing",
       headlineAccent: "you revenue.",
       subline:
@@ -662,11 +663,7 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
           name: "biggest_leak",
           label: "Biggest Leak Right Now",
           required: true,
-          options: [
-            "Visitor-to-Demo",
-            "Signup-to-Activation",
-            "Trial-to-Paid",
-          ],
+          options: ["Visitor-to-Demo", "Signup-to-Activation", "Trial-to-Paid"],
         },
       ],
       submitButton: "Send Me My Free Leak Audit",
@@ -679,7 +676,8 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
   "speed-audit": {
     slug: "speed-audit",
     serviceName: "React & Next.js Speed Optimization & Core Web Vitals Audit",
-    serviceType: "React and Next.js Web Performance and Core Web Vitals Engineering",
+    serviceType:
+      "React and Next.js Web Performance and Core Web Vitals Engineering",
     seoTitle:
       "React & Next.js Speed Optimization & Core Web Vitals Agency | Hello Steward",
     seoDescription:
@@ -906,7 +904,7 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       },
     ],
     formSection: {
-      eyebrow: "05 / REQUEST YOUR FREE 5-MIN SPEED AUDIT",
+      eyebrow: "06 / REQUEST YOUR FREE 5-MIN SPEED AUDIT",
       headline: "Let’s benchmark your stack and",
       headlineAccent: "uncover the bottlenecks.",
       subline:
@@ -944,10 +942,11 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
   "pricing-strategy": {
     slug: "pricing-strategy",
     serviceName: "SaaS Pricing Strategy & Monetization Engineering",
-    serviceType: "B2B SaaS Pricing Strategy Consulting and Checkout Optimization",
+    serviceType:
+      "B2B SaaS Pricing Strategy Consulting and Checkout Optimization",
     seoTitle: "SaaS Pricing Strategy & Monetization Consultant | Hello Steward",
     seoDescription:
-      "Fix B2B SaaS tier confusion, passive paywalls, and Stripe upgrade friction. Senior product & growth partners offering $60/hr sprints or 40% fee-at-risk partnerships.",
+      "Fix B2B SaaS tier confusion, passive paywalls, and Stripe upgrade friction with $60/hr engineering sprints or 40% fee-at-risk growth partnerships.",
     headerCtaLabel: "Free Pricing Teardown",
     eyebrow: "SAAS MONETIZATION & PRICING STRATEGY CONSULTANT",
     h1: "Your Pricing Page Is Where High-Intent Buyers Hesitate.",
@@ -1038,7 +1037,11 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
           title: "SaaS Checkout Optimization & Stripe Billing",
           description:
             "Eliminating billing friction with embedded Stripe checkout flows, instant proration previews, and automated failed-payment recovery.",
-          tags: ["SaaS Checkout Optimization", "Stripe Billing", "Expansion MRR"],
+          tags: [
+            "SaaS Checkout Optimization",
+            "Stripe Billing",
+            "Expansion MRR",
+          ],
         },
       ],
     },
@@ -1169,7 +1172,7 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       },
     ],
     formSection: {
-      eyebrow: "05 / REQUEST YOUR FREE PRICING TEARDOWN",
+      eyebrow: "06 / REQUEST YOUR FREE PRICING TEARDOWN",
       headline: "Let’s find where your pricing page",
       headlineAccent: "is leaving revenue on the table.",
       subline:
@@ -1207,7 +1210,8 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
   "onboarding-retention": {
     slug: "onboarding-retention",
     serviceName: "SaaS Onboarding Optimization & Activation Engineering",
-    serviceType: "B2B SaaS Onboarding Optimization, Activation and Retention Engineering",
+    serviceType:
+      "B2B SaaS Onboarding Optimization, Activation and Retention Engineering",
     seoTitle:
       "SaaS Onboarding Optimization & Activation Engineering | Hello Steward",
     seoDescription:
@@ -1225,7 +1229,8 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       headerLabel: "FIRST-SESSION ACTIVATION TELEMETRY",
       liveBadge: "UNIT 05 · RETENTION LIFT",
       title: "From Ghosted Free Trials to Activated Power Users",
-      subtitle: "Typical impact of a first-session onboarding engineering sprint:",
+      subtitle:
+        "Typical impact of a first-session onboarding engineering sprint:",
       metrics: [
         {
           label: "Time-to-First-Value (TTFV)",
@@ -1288,7 +1293,11 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
           title: "Frictionless Signup & Progressive Profiling",
           description:
             "Collapsing multi-step registration walls into single-click OAuth/magic links and deferring non-essential workspace setup until after the first win.",
-          tags: ["Progressive Profiling", "OAuth / Magic Links", "Zero Friction"],
+          tags: [
+            "Progressive Profiling",
+            "OAuth / Magic Links",
+            "Zero Friction",
+          ],
         },
         {
           code: "03",
@@ -1302,7 +1311,11 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
           title: "Cohort Instrumentation & Lifecycle Triggers",
           description:
             "Wiring step-by-step activation funnel telemetry and behavior-driven re-engagement triggers when a trial user stalls mid-setup.",
-          tags: ["Cohort Analytics", "Stall Recovery", "SaaS Retention Strategy"],
+          tags: [
+            "Cohort Analytics",
+            "Stall Recovery",
+            "SaaS Retention Strategy",
+          ],
         },
       ],
     },
@@ -1433,7 +1446,7 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       },
     ],
     formSection: {
-      eyebrow: "05 / GET YOUR FREE ONBOARDING TEARDOWN",
+      eyebrow: "06 / GET YOUR FREE ONBOARDING TEARDOWN",
       headline: "Let’s watch where new signups",
       headlineAccent: "drop off before their first win.",
       subline:
@@ -1489,7 +1502,8 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       headerLabel: "COMMERCIAL ALIGNMENT MODEL",
       liveBadge: "SKIN IN THE GAME",
       title: "Why Seed–Series A Founders Switch to Hello Steward",
-      subtitle: "Built to eliminate agency bloat, hiring lag, and unshipped advice:",
+      subtitle:
+        "Built to eliminate agency bloat, hiring lag, and unshipped advice:",
       metrics: [
         {
           label: "Partnership Model ($100/hr)",
@@ -1559,7 +1573,11 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
           title: "MVP Rescue & Core Product Architecture",
           description:
             "Refactoring fragile AI or freelance prototypes into hardened, scalable React, Next.js, TypeScript, and Supabase/Postgres production apps.",
-          tags: ["14-Day MVP Rescue", "React & Next.js", "Production Hardening"],
+          tags: [
+            "14-Day MVP Rescue",
+            "React & Next.js",
+            "Production Hardening",
+          ],
         },
         {
           code: "04",
@@ -1762,7 +1780,7 @@ export const AD_LANDING_PAGES: Record<AdRouteSlug, AdLandingPageConfig> = {
       },
     ],
     formSection: {
-      eyebrow: "06 / START WITH A FREE DIAGNOSTIC OR TRIAGE",
+      eyebrow: "07 / START WITH A FREE DIAGNOSTIC OR TRIAGE",
       headline: "Let’s pick the model that",
       headlineAccent: "fits your stage and goals.",
       subline:

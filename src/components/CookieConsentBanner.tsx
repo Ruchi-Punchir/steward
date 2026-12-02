@@ -224,7 +224,7 @@ export default function CookieConsentBanner() {
             Manager) to measure what works. See our{" "}
             <Link
               href="/privacy"
-              className="underline decoration-[#e89b3c]/70 underline-offset-4 transition-colors hover:text-[var(--text-primary)]"
+              className="rounded-xs underline decoration-[#e89b3c]/70 underline-offset-4 transition-colors hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
             >
               Privacy Policy
             </Link>
@@ -236,7 +236,7 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => handleSelectChoice("denied")}
-            className={`cursor-pointer rounded-full border px-3.5 py-2 font-mono-label text-[10px] font-medium uppercase tracking-[0.14em] transition-colors ${
+            className={`cursor-pointer rounded-full border px-3.5 py-2 font-mono-label text-[10px] font-medium uppercase tracking-[0.14em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${
               isLight
                 ? "border-black/15 text-[#121216]/80 hover:border-black/35 hover:text-[#121216]"
                 : "border-white/15 text-[#f4f0ea]/80 hover:border-white/35 hover:text-[#f4f0ea]"
@@ -248,7 +248,7 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => handleSelectChoice("granted")}
-            className="cursor-pointer rounded-full bg-[#e89b3c] px-4 py-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#08080a] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-stage)]"
+            className="cursor-pointer rounded-full bg-[#e89b3c] px-4 py-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#08080a] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-stage)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]"
           >
             Accept All
           </button>

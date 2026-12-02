@@ -13,22 +13,45 @@ interface SmoothScrollProps {
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
+    const reducedMotionMq = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches;
+    );
 
     // Disable Lenis smooth scrolling on mobile/tablet (< 1024px) to keep touch scrolling 100% native and lag-free
     const isMobileViewport = window.matchMedia("(max-width: 1023px)").matches;
 
-    if (prefersReducedMotion || isMobileViewport) {
+    if (reducedMotionMq.matches || isMobileViewport) {
       return;
     }
 
     let lenis: Lenis | null = null;
     let updateTicker: ((time: number) => void) | null = null;
 
+    const stopLenis = () => {
+      window.removeEventListener("wheel", startLenis, true);
+      window.removeEventListener("touchstart", startLenis, true);
+      window.removeEventListener("keydown", startLenis, true);
+      window.removeEventListener("pointerdown", startLenis, true);
+      if (updateTicker) {
+        gsap.ticker.remove(updateTicker);
+        updateTicker = null;
+      }
+      if (lenis) {
+        lenis.destroy();
+        lenis = null;
+      }
+    };
+
+    const handleReducedMotionChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        stopLenis();
+      }
+    };
+
+    reducedMotionMq.addEventListener("change", handleReducedMotionChange);
+
     const startLenis = () => {
-      if (lenis) return;
+      if (lenis || reducedMotionMq.matches) return;
       window.removeEventListener("wheel", startLenis, true);
       window.removeEventListener("touchstart", startLenis, true);
       window.removeEventListener("keydown", startLenis, true);
@@ -69,14 +92,8 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     });
 
     return () => {
-      window.removeEventListener("wheel", startLenis, true);
-      window.removeEventListener("touchstart", startLenis, true);
-      window.removeEventListener("keydown", startLenis, true);
-      window.removeEventListener("pointerdown", startLenis, true);
-      if (updateTicker) {
-        gsap.ticker.remove(updateTicker);
-      }
-      lenis?.destroy();
+      reducedMotionMq.removeEventListener("change", handleReducedMotionChange);
+      stopLenis();
     };
   }, []);
 

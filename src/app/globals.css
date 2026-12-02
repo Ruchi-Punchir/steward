@@ -41,6 +41,20 @@ html[data-theme="light"] {
   box-sizing: border-box;
 }
 
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 2px;
+  }
+}
+
 html,
 body {
   background-color: var(--bg-stage);
@@ -118,6 +132,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -127,7 +145,12 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .orb-begging {
+  .orb-begging,
+  .wire-energy-flow,
+  .repair-laser-anim,
+  .repair-scan-tier2,
+  .repair-scan-tier4,
+  [class*="animate-"] {
     animation: none !important;
   }
 }
