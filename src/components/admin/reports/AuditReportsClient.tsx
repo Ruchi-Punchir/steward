@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { formatLeadAge } from "@/lib/leads/format";
 import {
@@ -17,8 +18,6 @@ import {
   type ReportStatus,
 } from "@/lib/reports/types";
 import DeliveryPopover from "@/components/admin/reports/DeliveryPopover";
-import ReportDetailDrawer from "@/components/admin/reports/ReportDetailDrawer";
-import AddReportModal from "@/components/admin/reports/AddReportModal";
 import ReportsCalendarView from "@/components/admin/reports/ReportsCalendarView";
 
 interface AuditReportsClientProps {
@@ -53,13 +52,11 @@ export default function AuditReportsClient({
   const [appliedStatus, setAppliedStatus] = useState(initialFilters.status);
   const [appliedChannel, setAppliedChannel] = useState(initialFilters.channel);
 
-  // Interactive overlays
+  // Compact inline delivery popover
   const [popoverState, setPopoverState] = useState<{
     reportId: string;
     rect: DOMRect;
   } | null>(null);
-  const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
-  const [addModalOpen, setAddModalOpen] = useState(false);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
   const syncUrlParams = useCallback(
@@ -128,15 +125,6 @@ export default function AuditReportsClient({
     );
   }, []);
 
-  const handleReportCreated = useCallback((created: AuditReportListItem) => {
-    setReports((prev) => [created, ...prev]);
-  }, []);
-
-  const handleReportDeleted = useCallback((deletedId: string) => {
-    setReports((prev) => prev.filter((item) => item.id !== deletedId));
-    setSelectedReportId((curr) => (curr === deletedId ? null : curr));
-  }, []);
-
   const handleCopyReportLink = async (
     e: React.MouseEvent,
     slug: string
@@ -169,7 +157,8 @@ export default function AuditReportsClient({
         unsentDrafts += 1;
       }
 
-      const sentRefIso = r.sent_at ?? (r.status !== "not_sent" ? r.created_at : null);
+      const sentRefIso =
+        r.sent_at ?? (r.status !== "not_sent" ? r.created_at : null);
       if (sentRefIso) {
         const t = new Date(sentRefIso).getTime();
         if (!Number.isNaN(t) && t >= thirtyDaysAgoMs) {
@@ -240,10 +229,6 @@ export default function AuditReportsClient({
     ? reports.find((r) => r.id === popoverState.reportId) ?? null
     : null;
 
-  const selectedReport = selectedReportId
-    ? reports.find((r) => r.id === selectedReportId) ?? null
-    : null;
-
   return (
     <>
       {/* Top Header: 04 / REPORTS | Audit Reports | List/Calendar Toggle + Add Report */}
@@ -288,13 +273,12 @@ export default function AuditReportsClient({
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setAddModalOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#e89b3c] px-3.5 py-2 font-mono-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0a0d] transition-colors hover:bg-[#f2aa4c]"
+          <Link
+            href="/admin/reports/new"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#e89b3c] px-3.5 py-2 font-mono-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0a0d] transition-colors hover:bg-[#f2aa4c]"
           >
             + Add Report
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -457,10 +441,7 @@ export default function AuditReportsClient({
 
       {/* Main Content: List View Table or Calendar View */}
       {viewMode === "calendar" ? (
-        <ReportsCalendarView
-          reports={filteredReports}
-          onSelectReport={(report) => setSelectedReportId(report.id)}
-        />
+        <ReportsCalendarView reports={filteredReports} />
       ) : (
         <div className="mt-6 overflow-hidden rounded-xl border border-white/[0.08] bg-[#101014]">
           {filteredReports.length === 0 ? (
@@ -508,11 +489,12 @@ export default function AuditReportsClient({
                       ? REPORT_CHANNEL_META[report.sent_via].shortLabel
                       : "SENT";
                     const deliveryDate = formatShortDate(report.sent_at);
+                    const detailHref = `/admin/reports/${report.id}`;
 
                     return (
                       <tr
                         key={report.id}
-                        onClick={() => setSelectedReportId(report.id)}
+                        onClick={() => router.push(detailHref)}
                         className={`cursor-pointer transition-colors hover:bg-white/[0.03] ${
                           followUpDue ? "bg-red-500/[0.04]" : ""
                         }`}
@@ -522,9 +504,13 @@ export default function AuditReportsClient({
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="font-medium text-[#f4f0ea]">
+                                <Link
+                                  href={detailHref}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="font-medium text-[#f4f0ea] hover:text-[#e89b3c] hover:underline"
+                                >
                                   {report.company_name}
-                                </span>
+                                </Link>
                                 <a
                                   href={`/reports/${report.slug}`}
                                   target="_blank"
@@ -704,14 +690,18 @@ export default function AuditReportsClient({
 
                         {/* LAST ACTIVITY */}
                         <td className="whitespace-nowrap px-4 py-3.5 text-right font-mono-label text-xs text-[#a09c94]">
-                          <div className="inline-flex flex-col items-end">
-                            <span className="text-[#f4f0ea]">
+                          <Link
+                            href={detailHref}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex flex-col items-end hover:text-[#e89b3c]"
+                          >
+                            <span className="text-[#f4f0ea] hover:text-[#e89b3c]">
                               {formatLeadAge(report.last_activity_at)} →
                             </span>
                             <span className="text-[10px] text-[#66635c]">
                               {report.last_activity_label}
                             </span>
-                          </div>
+                          </Link>
                         </td>
                       </tr>
                     );
@@ -723,31 +713,13 @@ export default function AuditReportsClient({
         </div>
       )}
 
-      {/* Delivery Popover */}
+      {/* Compact Delivery Popover */}
       {popoverReport && popoverState && (
         <DeliveryPopover
           report={popoverReport}
           anchorRect={popoverState.rect}
           onClose={() => setPopoverState(null)}
           onSaved={handleReportUpdated}
-        />
-      )}
-
-      {/* Row / Pill Detail Drawer */}
-      {selectedReport && (
-        <ReportDetailDrawer
-          report={selectedReport}
-          onClose={() => setSelectedReportId(null)}
-          onUpdated={handleReportUpdated}
-          onDeleted={handleReportDeleted}
-        />
-      )}
-
-      {/* Add Report Modal */}
-      {addModalOpen && (
-        <AddReportModal
-          onClose={() => setAddModalOpen(false)}
-          onCreated={handleReportCreated}
         />
       )}
     </>

@@ -36,6 +36,7 @@ export interface ReportEventPayload {
   loss_pct?: number | string;
   currency?: string;
   cta_label?: string;
+  scope?: string;
 }
 
 export interface ReportEventRecord {
@@ -213,14 +214,16 @@ export function isReportFollowUpDue(
 }
 
 export function getCurrencySymbol(currency?: string | null): string {
-  const code = (currency ?? "").trim().toUpperCase();
+  const raw = (currency ?? "").trim();
+  const code = raw.toUpperCase();
   if (!code || code === "USD" || code === "$") return "$";
   if (code === "EUR" || code === "€") return "€";
   if (code === "GBP" || code === "£") return "£";
   if (code === "INR" || code === "₹") return "₹";
   if (code === "AUD") return "A$";
   if (code === "CAD") return "C$";
-  return `${code} `;
+  if (code === "SEK" || code === "KR") return "kr ";
+  return raw.length <= 2 ? raw : `${raw} `;
 }
 
 function formatCompactNumber(val: number | string | null | undefined): string | null {

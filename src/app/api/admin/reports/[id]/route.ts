@@ -202,6 +202,7 @@ export async function PATCH(
   }
 
   revalidatePath("/admin/reports");
+  revalidatePath(`/admin/reports/${id}`);
 
   const detail = await getAuditReportDetailById(id);
   return NextResponse.json({
@@ -249,6 +250,7 @@ export async function DELETE(
   }
 
   revalidatePath("/admin/reports");
+  revalidatePath(`/admin/reports/${id}`);
 
   return NextResponse.json({ ok: true });
 }

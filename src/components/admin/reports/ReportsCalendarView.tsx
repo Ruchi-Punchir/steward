@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   getCalendarEngagementTier,
   REPORT_CHANNEL_META,
@@ -9,7 +10,6 @@ import {
 
 interface ReportsCalendarViewProps {
   reports: AuditReportListItem[];
-  onSelectReport: (report: AuditReportListItem) => void;
 }
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -22,7 +22,6 @@ function toLocalDateKey(iso: string): string | null {
 
 export default function ReportsCalendarView({
   reports,
-  onSelectReport,
 }: ReportsCalendarViewProps) {
   const now = new Date();
   const [viewYear, setViewYear] = useState(now.getFullYear());
@@ -231,16 +230,15 @@ export default function ReportsCalendarView({
                       : "";
 
                     return (
-                      <button
+                      <Link
                         key={report.id}
-                        type="button"
-                        onClick={() => onSelectReport(report)}
+                        href={`/admin/reports/${report.id}`}
                         title={`${report.company_name}${channelShort ? ` · ${channelShort}` : ""}${
                           report.engagement.open_count > 0
                             ? ` · Opened ${report.engagement.open_count}x`
                             : ""
                         }`}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1 text-left text-[11px] font-medium transition-colors ${pillClass}`}
+                        className={`flex w-full items-center justify-between gap-1 rounded-md border px-2 py-1 text-left text-[11px] font-medium transition-colors ${pillClass}`}
                       >
                         <span className="truncate">{report.company_name}</span>
                         {report.engagement.open_count > 0 && (
@@ -248,7 +246,7 @@ export default function ReportsCalendarView({
                             {report.engagement.open_count}x
                           </span>
                         )}
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
@@ -268,14 +266,13 @@ export default function ReportsCalendarView({
           </div>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {unsentReports.map((report) => (
-              <button
+              <Link
                 key={report.id}
-                type="button"
-                onClick={() => onSelectReport(report)}
-                className="cursor-pointer rounded-full border border-white/[0.1] bg-[#0a0a0d] px-3 py-1 text-xs text-[#a09c94] transition-colors hover:border-[#e89b3c] hover:text-[#f4f0ea]"
+                href={`/admin/reports/${report.id}`}
+                className="rounded-full border border-white/[0.1] bg-[#0a0a0d] px-3 py-1 text-xs text-[#a09c94] transition-colors hover:border-[#e89b3c] hover:text-[#f4f0ea]"
               >
                 {report.company_name}
-              </button>
+              </Link>
             ))}
           </div>
         </div>

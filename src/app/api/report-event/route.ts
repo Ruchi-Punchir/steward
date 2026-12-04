@@ -17,6 +17,7 @@ const ALLOWED_PAYLOAD_KEYS = [
   "loss_pct",
   "currency",
   "cta_label",
+  "scope",
 ] as const;
 
 function silentNoContent(): Response {
@@ -85,8 +86,13 @@ export async function POST(req: NextRequest) {
       ? record.report_slug
       : "";
   const slug = rawSlug.trim();
-  const eventType =
-    typeof record.event_type === "string" ? record.event_type.trim() : "";
+  const rawEventType =
+    typeof record.event_type === "string"
+      ? record.event_type
+      : typeof record.event === "string"
+      ? record.event
+      : "";
+  const eventType = rawEventType.trim();
 
   if (!slug || slug.length > 200 || !ALLOWED_EVENT_SET.has(eventType)) {
     return silentNoContent();
