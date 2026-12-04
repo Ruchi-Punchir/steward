@@ -257,8 +257,18 @@ html[data-theme="light"] .admin-theme-root .text-amber-400 {
   color: #92400e !important;
 }
 
-html[data-theme="light"] .admin-theme-root .text-\[\#10b981\] {
+html[data-theme="light"] .admin-theme-root .text-\[\#10b981\],
+html[data-theme="light"] .admin-theme-root .text-emerald-300,
+html[data-theme="light"] .admin-theme-root .text-emerald-400 {
   color: #047857 !important;
+}
+
+html[data-theme="dark"] .admin-theme-root input[type="date"] {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] .admin-theme-root input[type="date"] {
+  color-scheme: light;
 }
 
 html[data-theme="light"] .admin-theme-root .text-sky-300 {

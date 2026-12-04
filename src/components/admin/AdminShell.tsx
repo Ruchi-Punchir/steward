@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { href: "/admin/leads", label: "Leads" },
   { href: "/admin/campaigns", label: "Ad Campaigns" },
   { href: "/admin/blog", label: "Blog" },
+  { href: "/admin/reports", label: "Reports" },
 ];
 
 export default function AdminShell({ admin, children }: AdminShellProps) {

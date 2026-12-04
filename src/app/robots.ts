@@ -6,6 +6,8 @@ const DISALLOWED_PATHS = [
   "/api/",
   "/admin",
   "/admin/",
+  "/reports",
+  "/reports/",
 ];
 
 const AI_AND_SEARCH_BOTS = [
